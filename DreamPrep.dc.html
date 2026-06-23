@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--accent);color:var(--accent-fg)}
+  button{font-family:inherit;color:inherit}
+  input,textarea{font-family:inherit}
+  *::-webkit-scrollbar{width:10px;height:10px}
+  *::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px}
+  *::-webkit-scrollbar-track{background:transparent}
+  :root{--bg:#0a0b0d;--bg2:#101216;--bg3:#171a1f;--bg4:#1e2228;--border:#23272e;--border2:#2e333b;--fg:#e8ebee;--muted:#9aa2ac;--faint:#646b75;--accent:#c5f23f;--accent-d:#a6d61f;--accent-fg:#0a0b0d;--accent2:#6bd5ff;--good:#7ee787;--warn:#f0c674;--danger:#ff6b6b;--glow:rgba(197,242,63,0.16)}
+  [data-theme="blueprint"]{--bg:#070d1a;--bg2:#0c1426;--bg3:#111c33;--bg4:#162340;--border:#1d2c4d;--border2:#274069;--fg:#e6edf8;--muted:#93a6c9;--faint:#5b6f96;--accent:#46d6ff;--accent-d:#28b6e0;--accent-fg:#041019;--accent2:#9b8cff;--good:#5fe0b0;--warn:#ffcf6b;--danger:#ff7a8a;--glow:rgba(70,214,255,0.16)}
+  [data-theme="paper"]{--bg:#f3f2ec;--bg2:#fbfbf7;--bg3:#eceadf;--bg4:#e3e1d4;--border:#dcd9cb;--border2:#c9c5b3;--fg:#16181c;--muted:#585d63;--faint:#8b8f95;--accent:#1f7a3d;--accent-d:#16632f;--accent-fg:#ffffff;--accent2:#2563c9;--good:#1f7a3d;--warn:#a9791a;--danger:#c0392b;--glow:rgba(31,122,61,0.13)}
+  @keyframes wave{0%,100%{transform:scaleY(0.22)}50%{transform:scaleY(1)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.15}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes orbPulse{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 64px 14px var(--glow)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes scroll{to{transform:translateX(calc(-1 * var(--shift,640px)))}}
+  @keyframes roll{0%,10%{transform:translateY(0)}14%,24%{transform:translateY(-18px)}28%,38%{transform:translateY(-36px)}42%,52%{transform:translateY(-54px)}56%,66%{transform:translateY(-72px)}70%,80%{transform:translateY(-90px)}84%,100%{transform:translateY(-108px)}}
+  @keyframes rollw{0%,10%{width:calc(9ch + 0.9em)}14%,24%{width:calc(10ch + 1em)}28%,38%{width:calc(9ch + 0.9em)}42%,52%{width:calc(10ch + 1em)}56%,66%{width:calc(15ch + 1.5em)}70%,80%{width:calc(4ch + 0.4em)}84%,100%{width:calc(9ch + 0.9em)}}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @keyframes growx{0%{transform:scaleX(0)}55%,86%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes chipglow{0%,100%{background:var(--bg4);color:var(--muted);border-color:var(--border2)}50%{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}}
+  @keyframes scanY{0%{top:-8%;opacity:0}14%{opacity:1}86%{opacity:1}100%{top:100%;opacity:0}}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" style="min-height:100vh;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;position:relative">
+
+<!-- ============ LANDING ============ -->
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px">
+
+  <!-- nav -->
+  <nav style="display:flex;align-items:center;justify-content:space-between;height:78px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="width:30px;height:30px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent-fg);font-family:'IBM Plex Mono';font-weight:600;font-size:16px">D</div>
+      <span style="font-family:'Space Grotesk';font-weight:700;font-size:19px;letter-spacing:-0.01em">DreamPrep</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:30px">
+      <a href="#features" style="color:var(--muted);text-decoration:none;font-size:14px;font-weight:500">Features</a>
+      <a href="#how" style="color:var(--muted);text-decoration:none;font-size:14px;font-weight:500">How it works</a>
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:14px;font-weight:500">Pricing</a>
+      <div style="display:flex;align-items:center;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--border);border-radius:9px">
+        <sc-for list="{{ themes }}" as="th" hint-placeholder-count="3">
+          <button onClick="{{ th.onClick }}" title="{{ th.label }}" style="{{ th.dotStyle }}"></button>
+        </sc-for>
+      </div>
+      <button onClick="{{ goDashboard }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer">Launch app →</button>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;padding:64px 0 72px">
+    <div style="animation:fadeUp 0.6s ease both">
+      <div style="font-family:'IBM Plex Mono';font-size:12.5px;letter-spacing:0.1em;color:var(--accent-d);margin-bottom:22px;display:flex;align-items:center">// interview prep that gets&nbsp;<span style="display:inline-block;flex:none;height:18px;overflow:hidden;animation:rollw 11s cubic-bezier(.76,0,.24,1) infinite"><span style="display:flex;flex-direction:column;animation:roll 11s cubic-bezier(.76,0,.24,1) infinite;color:var(--accent);font-weight:600"><span style="height:18px;line-height:18px;white-space:nowrap">engineers</span><span style="height:18px;line-height:18px;white-space:nowrap">developers</span><span style="height:18px;line-height:18px;white-space:nowrap">designers</span><span style="height:18px;line-height:18px;white-space:nowrap">architects</span><span style="height:18px;line-height:18px;white-space:nowrap">data scientists</span><span style="height:18px;line-height:18px;white-space:nowrap">SREs</span><span style="height:18px;line-height:18px;white-space:nowrap">engineers</span></span></span>&nbsp;hired.</div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:62px;line-height:1.03;letter-spacing:-0.025em;margin:0 0 22px">The job hunt,<br><span style="color:var(--accent)">debugged.</span></h1>
+      <p style="font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 34px;max-width:480px">ATS-ready resumes and realistic AI voice interviews, tailored to the exact role you're chasing. Built for professionals who'd rather practice than gamble.</p>
+      <div style="display:flex;gap:14px;align-items:center">
+        <button onClick="{{ goDashboard }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:11px;padding:15px 26px;font-weight:600;font-size:15px;cursor:pointer">Launch app →</button>
+        <button onClick="{{ goInterview }}" style="background:transparent;color:var(--fg);border:1px solid var(--border2);border-radius:11px;padding:15px 24px;font-weight:500;font-size:15px;cursor:pointer">Hear a mock interview</button>
+      </div>
+      <div style="display:flex;gap:28px;margin-top:42px">
+        <div><div style="font-family:'Space Grotesk';font-weight:700;font-size:26px">4×</div><div style="font-size:13px;color:var(--faint)">more interview confidence</div></div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div><div style="font-family:'Space Grotesk';font-weight:700;font-size:26px">88<span style="color:var(--faint);font-size:18px">/100</span></div><div style="font-size:13px;color:var(--faint)">avg ATS after one pass</div></div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div><div style="font-family:'Space Grotesk';font-weight:700;font-size:26px">STEM</div><div style="font-size:13px;color:var(--faint)">role-specific by design</div></div>
+      </div>
+    </div>
+
+    <!-- hero console -->
+    <div style="animation:fadeUp 0.7s ease 0.1s both">
+      <div style="background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--border);border-radius:18px;padding:6px;box-shadow:0 30px 80px -40px var(--glow),0 18px 50px -30px rgba(0,0,0,0.6)">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:9px">
+              <span style="width:9px;height:9px;border-radius:50%;background:var(--danger);animation:blink 1.4s infinite"></span>
+              <span style="font-family:'IBM Plex Mono';font-size:12px;color:var(--muted)">REC · live interview</span>
+            </div>
+            <span style="font-family:'IBM Plex Mono';font-size:12px;color:var(--faint)">04:17</span>
+          </div>
+          <div style="padding:26px 22px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:8px">QUESTION 02 / 04 · SYSTEM DESIGN</div>
+            <div style="font-family:'Space Grotesk';font-weight:600;font-size:19px;line-height:1.35;margin-bottom:22px">"Two debits race against the same account. How do you prevent a double-spend?"</div>
+            <div style="height:60px;margin-bottom:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)">{{ heroWave }}</div>
+            <div style="display:flex;gap:10px">
+              <div style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 13px"><div style="font-family:'IBM Plex Mono';font-size:10px;color:var(--faint);margin-bottom:5px">CLARITY</div><div style="height:5px;border-radius:4px;background:var(--border)"><div style="height:100%;width:84%;border-radius:4px;background:var(--accent)"></div></div></div>
+              <div style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 13px"><div style="font-family:'IBM Plex Mono';font-size:10px;color:var(--faint);margin-bottom:5px">STRUCTURE</div><div style="height:5px;border-radius:4px;background:var(--border)"><div style="height:100%;width:71%;border-radius:4px;background:var(--accent)"></div></div></div>
+              <div style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 13px"><div style="font-family:'IBM Plex Mono';font-size:10px;color:var(--faint);margin-bottom:5px">DEPTH</div><div style="height:5px;border-radius:4px;background:var(--border)"><div style="height:100%;width:78%;border-radius:4px;background:var(--accent)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- get hired ribbon -->
+  <div style="position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:18px 0;margin:0 -32px;overflow:hidden">
+    <div style="padding:0 32px;display:flex;align-items:center;gap:26px">
+      <span style="flex:none;font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.14em;color:var(--accent-d);white-space:nowrap">GET HIRED AT →</span>
+      <div style="flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)">
+        <div style="display:flex;width:max-content;animation:marquee 36s linear infinite">
+          <sc-for list="{{ companies }}" as="c" hint-placeholder-count="8"><span style="font-family:'Space Grotesk';font-weight:600;font-size:20px;color:var(--muted);white-space:nowrap;letter-spacing:-0.01em;margin-right:52px">{{ c }}</span></sc-for>
+          <sc-for list="{{ companies }}" as="c" hint-placeholder-count="8"><span style="font-family:'Space Grotesk';font-weight:600;font-size:20px;color:var(--muted);white-space:nowrap;letter-spacing:-0.01em;margin-right:52px">{{ c }}</span></sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- features -->
+  <section id="features" style="padding:88px 0 40px">
+    <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.1em;color:var(--accent-d);margin-bottom:14px">// what's inside</div>
+    <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:38px;letter-spacing:-0.02em;margin:0 0 48px;max-width:620px">Three tools. One unfair advantage.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+
+      <!-- card 01 · resume -->
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:15px;height:174px;display:flex;flex-direction:column;gap:11px;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'IBM Plex Mono';font-size:10px;letter-spacing:0.1em;color:var(--faint)">ATS SCORE</span>
+            <span style="font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--accent);line-height:1">88<span style="font-size:11px;color:var(--faint)">/100</span></span>
+          </div>
+          <div style="height:6px;border-radius:4px;background:var(--bg4);overflow:hidden"><div style="height:100%;width:88%;border-radius:4px;background:var(--accent);transform-origin:left;animation:growx 4s ease-in-out infinite"></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:1px">
+            <span style="font-family:'IBM Plex Mono';font-size:10px;padding:3px 8px;border-radius:5px;border:1px solid var(--border2);background:var(--bg4);color:var(--muted);animation:chipglow 4s ease-in-out infinite">Go</span>
+            <span style="font-family:'IBM Plex Mono';font-size:10px;padding:3px 8px;border-radius:5px;border:1px solid var(--border2);background:var(--bg4);color:var(--muted);animation:chipglow 4s ease-in-out 0.5s infinite">Kafka</span>
+            <span style="font-family:'IBM Plex Mono';font-size:10px;padding:3px 8px;border-radius:5px;border:1px solid var(--border2);background:var(--bg4);color:var(--muted);animation:chipglow 4s ease-in-out 1s infinite">gRPC</span>
+            <span style="font-family:'IBM Plex Mono';font-size:10px;padding:3px 8px;border-radius:5px;border:1px solid var(--border2);background:var(--bg4);color:var(--muted);animation:chipglow 4s ease-in-out 1.5s infinite">PostgreSQL</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:auto">
+            <div style="height:7px;width:100%;border-radius:4px;background:var(--bg4)"></div>
+            <div style="height:7px;width:78%;border-radius:4px;background:var(--bg4)"></div>
+            <div style="height:7px;width:58%;border-radius:4px;background:var(--bg4)"></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 0 0"><span style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.12em;color:var(--faint)">RESUME</span><span style="font-family:'IBM Plex Mono';font-size:13px;color:var(--accent)">01</span></div>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:21px;margin:12px 0 10px;letter-spacing:-0.01em">ATS-ready resume builder</h3>
+        <p style="font-size:14px;line-height:1.55;color:var(--muted);margin:0">Score your resume against the exact role in real time. Watch keyword gaps close and weak verbs get flagged before a bot ever rejects you.</p>
+      </div>
+
+      <!-- card 02 · research -->
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:15px;height:174px;display:flex;flex-direction:column;gap:11px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:7px">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.2s infinite"></span>
+            <span style="font-family:'IBM Plex Mono';font-size:10px;letter-spacing:0.08em;color:var(--faint)">RESEARCHING ROLE…</span>
+          </div>
+          <div style="position:relative;overflow:hidden;border-radius:8px;background:var(--bg4);padding:9px;display:flex;flex-direction:column;gap:5px">
+            <div style="height:5px;width:92%;border-radius:3px;background:var(--bg)"></div>
+            <div style="height:5px;width:68%;border-radius:3px;background:var(--bg)"></div>
+            <div style="height:5px;width:80%;border-radius:3px;background:var(--bg)"></div>
+            <div style="position:absolute;left:0;right:0;height:16px;background:linear-gradient(var(--accent),transparent);opacity:0.3;animation:scanY 3s ease-in-out infinite"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
+            <div style="display:flex;align-items:center;gap:9px"><span style="font-family:'IBM Plex Mono';font-size:9.5px;color:var(--muted);width:74px;white-space:nowrap;flex:none">System design</span><div style="flex:1;height:5px;border-radius:3px;background:var(--bg4);overflow:hidden"><div style="height:100%;width:92%;background:var(--accent);transform-origin:left;animation:growx 3.6s ease-in-out infinite"></div></div></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="font-family:'IBM Plex Mono';font-size:9.5px;color:var(--muted);width:74px;white-space:nowrap;flex:none">Distributed</span><div style="flex:1;height:5px;border-radius:3px;background:var(--bg4);overflow:hidden"><div style="height:100%;width:78%;background:var(--accent);transform-origin:left;animation:growx 3.6s ease-in-out 0.3s infinite"></div></div></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="font-family:'IBM Plex Mono';font-size:9.5px;color:var(--muted);width:74px;white-space:nowrap;flex:none">Behavioral</span><div style="flex:1;height:5px;border-radius:3px;background:var(--bg4);overflow:hidden"><div style="height:100%;width:58%;background:var(--accent2);transform-origin:left;animation:growx 3.6s ease-in-out 0.6s infinite"></div></div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 0 0"><span style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.12em;color:var(--faint)">RESEARCH</span><span style="font-family:'IBM Plex Mono';font-size:13px;color:var(--accent)">02</span></div>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:21px;margin:12px 0 10px;letter-spacing:-0.01em">Role-specific prep</h3>
+        <p style="font-size:14px;line-height:1.55;color:var(--muted);margin:0">Paste a job description. DreamPrep parses the stack and team, weights what the role actually tests, and builds a focused study plan around your gaps.</p>
+      </div>
+
+      <!-- card 03 · interview -->
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:15px;height:174px;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:30px;height:30px;flex:none;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="width:22px;height:16px">{{ cardWave }}</div></div>
+            <div><div style="font-size:11px;font-weight:600">DreamPrep Interviewer</div><div style="font-family:'IBM Plex Mono';font-size:9.5px;color:var(--accent)">Speaking…</div></div>
+          </div>
+          <div style="align-self:flex-start;max-width:94%;background:var(--bg4);border:1px solid var(--border2);border-radius:10px;border-top-left-radius:3px;padding:8px 10px;font-size:11px;line-height:1.4;color:var(--fg);animation:fadeUp 0.6s ease both">Walk me through a system you designed end to end.</div>
+          <div style="align-self:flex-end;background:var(--accent);border-radius:10px;border-top-right-radius:3px;padding:10px 12px;display:flex;gap:4px;align-items:center;margin-top:auto">
+            <span style="width:5px;height:5px;border-radius:50%;background:var(--accent-fg);animation:blink 1.2s infinite"></span>
+            <span style="width:5px;height:5px;border-radius:50%;background:var(--accent-fg);animation:blink 1.2s 0.2s infinite"></span>
+            <span style="width:5px;height:5px;border-radius:50%;background:var(--accent-fg);animation:blink 1.2s 0.4s infinite"></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 0 0"><span style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.12em;color:var(--faint)">INTERVIEW</span><span style="font-family:'IBM Plex Mono';font-size:13px;color:var(--accent)">03</span></div>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:21px;margin:12px 0 10px;letter-spacing:-0.01em">AI voice interview</h3>
+        <p style="font-size:14px;line-height:1.55;color:var(--muted);margin:0">A spoken mock that adapts to your answers. Think out loud, get scored on depth and structure, and run it again until it is second nature.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section id="how" style="padding:64px 0 40px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+        <div style="{{ s.cellStyle }}">
+          <div style="font-family:'Space Grotesk';font-weight:700;font-size:46px;color:var(--accent);opacity:0.9;line-height:1;margin-bottom:18px">{{ s.n }}</div>
+          <h4 style="font-family:'Space Grotesk';font-weight:600;font-size:18px;margin:0 0 8px">{{ s.t }}</h4>
+          <p style="font-size:13.5px;line-height:1.55;color:var(--muted);margin:0">{{ s.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- cta band -->
+  <section style="padding:64px 0 96px">
+    <div style="background:var(--accent);border-radius:20px;padding:54px 48px;display:flex;align-items:center;justify-content:space-between;gap:30px">
+      <div>
+        <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:34px;letter-spacing:-0.02em;color:var(--accent-fg);margin:0 0 10px">Your next offer is a rehearsal away.</h2>
+        <p style="font-size:16px;color:var(--accent-fg);opacity:0.78;margin:0">Build the resume. Drill the role. Sit the interview. Today.</p>
+      </div>
+      <button onClick="{{ goDashboard }}" style="background:var(--accent-fg);color:var(--accent);border:none;border-radius:12px;padding:16px 30px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap">Get started free</button>
+    </div>
+  </section>
+
+  <footer style="display:flex;align-items:center;justify-content:space-between;padding:28px 0 40px;border-top:1px solid var(--border);font-size:13px;color:var(--faint)">
+    <span style="font-family:'IBM Plex Mono'">© 2026 DreamPrep</span>
+    <span style="font-family:'IBM Plex Mono'">made for people who ship</span>
+  </footer>
+</div>
+</sc-if>
+
+<!-- ============ APP SHELL (dashboard / resume / prep) ============ -->
+<sc-if value="{{ inApp }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh">
+
+  <!-- sidebar -->
+  <aside style="width:236px;flex-shrink:0;border-right:1px solid var(--border);background:var(--bg2);display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:22px 22px;border-bottom:1px solid var(--border)">
+      <div style="width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent-fg);font-family:'IBM Plex Mono';font-weight:600;font-size:15px">D</div>
+      <span style="font-family:'Space Grotesk';font-weight:700;font-size:17px">DreamPrep</span>
+    </div>
+    <nav style="padding:14px 12px;display:flex;flex-direction:column;gap:3px">
+      <button onClick="{{ goDashboard }}" style="{{ navStyle.dashboard }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"></path><path d="M6 10v9h12v-9"></path></svg>Home</button>
+      <button onClick="{{ goResume }}" style="{{ navStyle.resume }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line></svg>Resume</button>
+      <button onClick="{{ goPrep }}" style="{{ navStyle.prep }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>Interview Prep</button>
+      <button onClick="{{ goInterview }}" style="{{ navStyle.interview }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0"></path><line x1="12" y1="17" x2="12" y2="21"></line></svg>Mock Interview</button>
+      <div style="height:1px;background:var(--border);margin:12px 10px"></div>
+      <button style="{{ navStyle.idle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg>Applications</button>
+      <button style="{{ navStyle.idle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"></line><circle cx="9" cy="8" r="2.3" fill="var(--bg2)"></circle><line x1="4" y1="16" x2="20" y2="16"></line><circle cx="15" cy="16" r="2.3" fill="var(--bg2)"></circle></svg>Settings</button>
+    </nav>
+    <div style="margin-top:auto;padding:16px 14px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg3);border:1px solid var(--border);border-radius:11px">
+        <div style="width:32px;height:32px;border-radius:8px;background:var(--accent2);display:flex;align-items:center;justify-content:center;color:var(--bg);font-weight:600;font-size:13px;font-family:'IBM Plex Mono'">MC</div>
+        <div style="min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Maya Chen</div><div style="font-size:11px;color:var(--faint)">Pro plan</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- main -->
+  <main style="flex:1;min-width:0;background:var(--bg)">
+
+    <!-- DASHBOARD -->
+    <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:30px 40px 60px;max-width:1180px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:30px">
+        <div>
+          <div style="font-family:'IBM Plex Mono';font-size:12px;color:var(--faint);margin-bottom:7px">{{ todayStr }}</div>
+          <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:30px;letter-spacing:-0.02em;margin:0">Welcome back, Maya.</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="display:flex;align-items:center;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--border);border-radius:9px">
+            <sc-for list="{{ themes }}" as="th" hint-placeholder-count="3">
+              <button onClick="{{ th.onClick }}" title="{{ th.label }}" style="{{ th.dotStyle }}"></button>
+            </sc-for>
+          </div>
+          <button onClick="{{ goPrep }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 17px;font-weight:600;font-size:13.5px;cursor:pointer">+ New target role</button>
+        </div>
+      </div>
+
+      <!-- metric cards -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px">
+        <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 18px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.08em;color:var(--faint);text-transform:uppercase;margin-bottom:14px">{{ m.label }}</div>
+            <div style="display:flex;align-items:baseline;gap:3px"><span style="font-family:'Space Grotesk';font-weight:700;font-size:30px;letter-spacing:-0.02em">{{ m.value }}</span><span style="color:var(--faint);font-size:15px;font-family:'Space Grotesk'">{{ m.suffix }}</span></div>
+            <div style="height:4px;border-radius:3px;background:var(--border);margin:12px 0 10px"><div style="{{ m.barStyle }}"></div></div>
+            <div style="font-size:12px;color:var(--muted)">{{ m.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:18px">
+        <!-- continue prep -->
+        <div style="background:linear-gradient(140deg,var(--bg3),var(--bg2));border:1px solid var(--border2);border-radius:16px;padding:26px;position:relative;overflow:hidden">
+          <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--accent-d);margin-bottom:14px">CONTINUE PREP</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+            <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:24px;letter-spacing:-0.01em;margin:0">{{ target.role }}</h3>
+          </div>
+          <div style="font-size:14px;color:var(--muted);margin-bottom:22px">{{ target.company }} · remote · posted 3 days ago</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">
+            <div style="flex:1;height:7px;border-radius:5px;background:var(--bg)"><div style="height:100%;width:72%;border-radius:5px;background:var(--accent)"></div></div>
+            <span style="font-family:'IBM Plex Mono';font-size:13px;color:var(--muted)">72% ready</span>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button onClick="{{ goInterview }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px 22px;font-weight:600;font-size:14px;cursor:pointer">Start mock interview →</button>
+            <button onClick="{{ goPrep }}" style="background:transparent;color:var(--fg);border:1px solid var(--border2);border-radius:10px;padding:13px 20px;font-weight:500;font-size:14px;cursor:pointer">View study plan</button>
+          </div>
+        </div>
+
+        <!-- resume health -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint)">RESUME HEALTH</div>
+            <span style="font-family:'Space Grotesk';font-weight:700;font-size:22px;color:var(--accent)">{{ ats.score }}<span style="color:var(--faint);font-size:14px">/100</span></span>
+          </div>
+          <sc-for list="{{ ats.checks }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)">
+              <span style="{{ c.dot }}">{{ c.mark }}</span>
+              <span style="font-size:13px;color:var(--fg);flex:1">{{ c.label }}</span>
+            </div>
+          </sc-for>
+          <button onClick="{{ goResume }}" style="width:100%;margin-top:16px;background:var(--bg3);color:var(--fg);border:1px solid var(--border2);border-radius:10px;padding:11px;font-weight:600;font-size:13.5px;cursor:pointer">Open resume builder</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+        <!-- recommended questions -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px">
+          <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:16px">HIGH-PROBABILITY QUESTIONS</div>
+          <sc-for list="{{ recommendedQs }}" as="q" hint-placeholder-count="4">
+            <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border);align-items:flex-start">
+              <span style="font-family:'IBM Plex Mono';font-size:12px;color:var(--accent);margin-top:1px">{{ q.idx }}</span>
+              <span style="font-size:13.5px;line-height:1.45;color:var(--fg)">{{ q.text }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <!-- activity -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px">
+          <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:16px">RECENT ACTIVITY</div>
+          <sc-for list="{{ activity }}" as="a" hint-placeholder-count="3">
+            <div style="display:flex;gap:13px;padding:13px 0;border-top:1px solid var(--border)">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0"></span>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:500;margin-bottom:3px">{{ a.t }}</div><div style="font-size:12px;color:var(--muted)">{{ a.meta }}</div></div>
+              <span style="font-size:11.5px;color:var(--faint);font-family:'IBM Plex Mono';white-space:nowrap">{{ a.time }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- RESUME BUILDER -->
+    <sc-if value="{{ isResume }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:30px 40px 60px;max-width:1180px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px">
+        <div>
+          <div style="font-family:'IBM Plex Mono';font-size:12px;color:var(--faint);margin-bottom:7px">// resume builder</div>
+          <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:28px;letter-spacing:-0.02em;margin:0">Make it ATS-proof</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 18px">
+          <div style="font-family:'IBM Plex Mono';font-size:11px;color:var(--faint)">ATS SCORE</div>
+          <div style="font-family:'Space Grotesk';font-weight:700;font-size:24px;color:{{ ats.color }}">{{ ats.score }}</div>
+          <div style="font-size:12px;color:var(--muted);max-width:120px;line-height:1.3">{{ ats.verdict }}</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <!-- editor -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:16px">IDENTITY</div>
+            <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Full name</label>
+            <input value="{{ resume.name }}" onChange="{{ setName }}" style="{{ inputStyle }}">
+            <div style="display:flex;gap:12px;margin-top:14px">
+              <div style="flex:1"><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Target title</label><input value="{{ resume.title }}" onChange="{{ setTitle }}" style="{{ inputStyle }}"></div>
+              <div style="flex:1"><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Location</label><input value="{{ resume.location }}" onChange="{{ setLocation }}" style="{{ inputStyle }}"></div>
+            </div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:16px">PROFESSIONAL SUMMARY</div>
+            <textarea onChange="{{ setSummary }}" rows="5" style="{{ areaStyle }}">{{ resume.summary }}</textarea>
+            <div style="font-size:11.5px;color:var(--faint);margin-top:8px;font-family:'IBM Plex Mono'">tip: lead with a quantified outcome</div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:16px">SKILLS · comma separated</div>
+            <textarea onChange="{{ setSkills }}" rows="2" style="{{ areaStyle }}">{{ resume.skills }}</textarea>
+          </div>
+        </div>
+
+        <!-- preview + suggestions -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:14px">LIVE PREVIEW</div>
+            <div style="background:#ffffff;color:#15171c;border-radius:10px;padding:28px 26px;font-family:'IBM Plex Sans';box-shadow:0 8px 30px -16px rgba(0,0,0,0.5)">
+              <div style="font-family:'Space Grotesk';font-weight:700;font-size:22px">{{ resume.name }}</div>
+              <div style="font-size:13.5px;color:#3a6df0;font-weight:600;margin-top:2px">{{ resume.title }}</div>
+              <div style="font-size:12px;color:#6b7178;margin-top:3px">{{ resume.location }} · maya.chen@mail.com · /in/mayachen</div>
+              <div style="height:1px;background:#e6e8ec;margin:14px 0"></div>
+              <div style="font-family:'IBM Plex Mono';font-size:10px;letter-spacing:0.1em;color:#9097a0;margin-bottom:6px">SUMMARY</div>
+              <div style="font-size:12.5px;line-height:1.55;color:#2b2f36">{{ resume.summary }}</div>
+              <div style="font-family:'IBM Plex Mono';font-size:10px;letter-spacing:0.1em;color:#9097a0;margin:16px 0 8px">SKILLS</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{ skillChips }}" as="sk" hint-placeholder-count="6">
+                  <span style="font-size:11.5px;background:#eef1f6;color:#2b2f36;padding:3px 9px;border-radius:6px">{{ sk }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:14px">ATS CHECKS · live</div>
+            <sc-for list="{{ ats.checks }}" as="c" hint-placeholder-count="5">
+              <div style="display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-top:1px solid var(--border)">
+                <span style="{{ c.dot }}">{{ c.mark }}</span>
+                <div style="flex:1"><div style="font-size:13px;font-weight:500">{{ c.label }}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px">{{ c.hint }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- INTERVIEW PREP -->
+    <sc-if value="{{ isPrep }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:30px 40px 60px;max-width:1000px">
+      <div style="font-family:'IBM Plex Mono';font-size:12px;color:var(--faint);margin-bottom:7px">// interview prep</div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:28px;letter-spacing:-0.02em;margin:0 0 26px">Learn the role before it learns you</h1>
+
+      <sc-if value="{{ prepInput }}" hint-placeholder-val="{{ true }}">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint)">PASTE A JOB DESCRIPTION</div>
+            <button onClick="{{ useSample }}" style="background:transparent;border:1px solid var(--border2);color:var(--accent);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer;font-family:'IBM Plex Mono'">use sample</button>
+          </div>
+          <textarea onChange="{{ setJd }}" rows="8" placeholder="Paste the full job description here — title, responsibilities, requirements, the works…" style="{{ areaStyle }}">{{ jd }}</textarea>
+          <button onClick="{{ analyze }}" style="{{ analyzeBtnStyle }}">{{ analyzeLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ analyzing }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:30px 26px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px">
+            <span style="width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;display:inline-block;animation:spin 0.8s linear infinite"></span>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:17px">Researching this role…</span>
+          </div>
+          <sc-for list="{{ researchList }}" as="r" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;padding:9px 0">
+              <span style="{{ r.dot }}">{{ r.mark }}</span>
+              <span style="{{ r.textStyle }}">{{ r.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ analyzed }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="background:linear-gradient(140deg,var(--bg3),var(--bg2));border:1px solid var(--border2);border-radius:16px;padding:24px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--accent-d);margin-bottom:8px">STUDY PLAN READY</div>
+              <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:22px;margin:0">Senior Backend Engineer · Atlas Systems</h3>
+              <div style="font-size:13.5px;color:var(--muted);margin-top:6px">5 focus areas · 18 likely questions · ~2h to interview-ready</div>
+            </div>
+            <button onClick="{{ goInterview }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:11px;padding:14px 24px;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap">Start AI interview →</button>
+          </div>
+          <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin:24px 4px 14px">WHAT THIS INTERVIEW WILL TEST</div>
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="5">
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;gap:18px">
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+                  <span style="font-family:'Space Grotesk';font-weight:600;font-size:16px">{{ t.name }}</span>
+                  <span style="{{ t.weightStyle }}">{{ t.weight }}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--muted)">{{ t.note }}</div>
+              </div>
+              <div style="width:140px"><div style="height:6px;border-radius:4px;background:var(--bg4)"><div style="{{ t.barStyle }}"></div></div></div>
+              <span style="font-family:'IBM Plex Mono';font-size:13px;color:var(--muted);width:42px;text-align:right">{{ t.pct }}%</span>
+            </div>
+          </sc-for>
+          <button onClick="{{ resetPrep }}" style="background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:10px;padding:10px 18px;font-size:13px;cursor:pointer;margin-top:8px">← Analyze a different role</button>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+  </main>
+</div>
+</sc-if>
+
+<!-- ============ AI VOICE INTERVIEW (fullscreen) ============ -->
+<sc-if value="{{ isInterview }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 50% -10%,var(--glow),transparent 70%),var(--bg)">
+
+  <!-- top bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 30px;border-bottom:1px solid var(--border)">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button onClick="{{ goDashboard }}" style="background:var(--bg2);border:1px solid var(--border);color:var(--muted);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:15px">←</button>
+      <div>
+        <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px">Senior Backend Engineer · Atlas Systems</div>
+        <div style="font-family:'IBM Plex Mono';font-size:11px;color:var(--faint)">AI voice interview · demo mode</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="display:flex;align-items:center;gap:7px"><span style="{{ connDot }}"></span><span style="font-family:'IBM Plex Mono';font-size:12px;color:var(--muted)">{{ connLabel }}</span></div>
+      <span style="font-family:'IBM Plex Mono';font-size:14px;color:var(--fg)">{{ elapsedStr }}</span>
+    </div>
+  </div>
+
+  <!-- READY -->
+  <sc-if value="{{ ivReady }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px">
+      <div style="width:120px;height:120px;border-radius:50%;background:var(--bg2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-bottom:30px;animation:floaty 4s ease-in-out infinite">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="22"></line></svg>
+      </div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:30px;letter-spacing:-0.02em;margin:0 0 12px">Ready when you are.</h1>
+      <p style="font-size:16px;color:var(--muted);max-width:440px;line-height:1.55;margin:0 0 30px">A spoken, adaptive interview for the Senior Backend role. Answer out loud — you'll get scored on clarity, structure and depth. Roughly 8 minutes.</p>
+      <div style="display:flex;gap:20px;margin-bottom:34px;font-family:'IBM Plex Mono';font-size:12.5px;color:var(--faint)">
+        <span>4 questions</span><span style="color:var(--border2)">·</span><span>~8 min</span><span style="color:var(--border2)">·</span><span>live feedback</span>
+      </div>
+      <button onClick="{{ startInterview }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:13px;padding:17px 38px;font-weight:600;font-size:16px;cursor:pointer">Start interview</button>
+    </div>
+  </sc-if>
+
+  <!-- CONNECTING -->
+  <sc-if value="{{ ivConnecting }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+      <span style="width:34px;height:34px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite"></span>
+      <div style="font-family:'IBM Plex Mono';font-size:13px;color:var(--muted)">connecting to your interviewer…</div>
+    </div>
+  </sc-if>
+
+  <!-- ACTIVE -->
+  <sc-if value="{{ ivActive }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:grid;grid-template-columns:1fr 360px;min-height:0">
+      <!-- stage -->
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;gap:26px">
+        <div style="width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--bg3),var(--bg2));border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;animation:orbPulse 2.6s ease-in-out infinite">
+          <div style="width:150px;height:108px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)">{{ aiWave }}</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:18px">DreamPrep Interviewer</div>
+          <div style="font-family:'IBM Plex Mono';font-size:12px;color:{{ speakingColor }};margin-top:4px">{{ speakingLabel }}</div>
+        </div>
+        <div style="max-width:560px;width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:22px 26px;text-align:center">
+          <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:10px">QUESTION {{ qStr }} / 04</div>
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:19px;line-height:1.4">{{ currentQuestion }}</div>
+        </div>
+        <!-- controls -->
+        <div style="display:flex;align-items:center;gap:14px">
+          <button onClick="{{ toggleMute }}" style="{{ muteBtnStyle }}">{{ muteLabel }}</button>
+          <button onClick="{{ endInterview }}" style="background:var(--danger);color:#fff;border:none;border-radius:50px;padding:14px 26px;font-weight:600;font-size:14px;cursor:pointer">End interview</button>
+        </div>
+      </div>
+      <!-- side: transcript + meters -->
+      <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0;background:var(--bg2)">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint)">LIVE TRANSCRIPT</div>
+        <div ref="{{ setTranscriptRef }}" style="flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-height:0">
+          <sc-for list="{{ transcript }}" as="t" hint-placeholder-count="3">
+            <div style="{{ t.wrapStyle }}">
+              <div style="{{ t.nameStyle }}">{{ t.name }}</div>
+              <div style="{{ t.bubbleStyle }}">{{ t.text }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding:16px 20px;border-top:1px solid var(--border)">
+          <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--faint);margin-bottom:14px">LIVE SIGNALS</div>
+          <sc-for list="{{ meterList }}" as="m" hint-placeholder-count="3">
+            <div style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">{{ m.label }}</span><span style="font-family:'IBM Plex Mono';color:var(--fg)">{{ m.value }}</span></div>
+              <div style="height:5px;border-radius:4px;background:var(--bg4)"><div style="{{ m.barStyle }}"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ENDED / SUMMARY -->
+  <sc-if value="{{ ivEnded }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px">
+      <div style="max-width:680px;width:100%;animation:fadeUp 0.5s ease both">
+        <div style="text-align:center;margin-bottom:30px">
+          <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.1em;color:var(--accent-d);margin-bottom:12px">INTERVIEW COMPLETE</div>
+          <div style="font-family:'Space Grotesk';font-weight:700;font-size:64px;letter-spacing:-0.03em;line-height:1;color:var(--accent)">{{ overall }}<span style="font-size:30px;color:var(--faint)">/100</span></div>
+          <div style="font-size:15px;color:var(--muted);margin-top:10px">Solid session — you're tracking ahead of most candidates for this role.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px">
+          <sc-for list="{{ meterList }}" as="m" hint-placeholder-count="3">
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:18px;text-align:center">
+              <div style="font-family:'Space Grotesk';font-weight:700;font-size:26px">{{ m.value }}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px">{{ m.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:18px 20px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--good);margin-bottom:12px">STRENGTHS</div>
+            <sc-for list="{{ strengths }}" as="s" hint-placeholder-count="2"><div style="font-size:13px;color:var(--fg);padding:5px 0">+ {{ s }}</div></sc-for>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:18px 20px">
+            <div style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:0.1em;color:var(--warn);margin-bottom:12px">FOCUS NEXT</div>
+            <sc-for list="{{ focus }}" as="s" hint-placeholder-count="2"><div style="font-size:13px;color:var(--fg);padding:5px 0">→ {{ s }}</div></sc-for>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center">
+          <button onClick="{{ startInterview }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:11px;padding:14px 26px;font-weight:600;font-size:14.5px;cursor:pointer">Run it again</button>
+          <button onClick="{{ goDashboard }}" style="background:transparent;color:var(--fg);border:1px solid var(--border2);border-radius:11px;padding:14px 24px;font-weight:500;font-size:14.5px;cursor:pointer">Back to dashboard</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;terminal&quot;,&quot;blueprint&quot;,&quot;paper&quot;],&quot;default&quot;:&quot;terminal&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;landing&quot;,&quot;dashboard&quot;],&quot;default&quot;:&quot;landing&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = {
+      theme: this.props.defaultTheme ?? 'terminal',
+      screen: this.props.startScreen ?? 'landing',
+      resume: {
+        name:'Maya Chen', title:'Senior Backend Engineer', location:'Austin, TX',
+        summary:'Backend engineer with 8 years building high-throughput payment and ledger systems. Led the migration to an event-sourced architecture serving 4,000 TPS at 99.99% uptime, cutting settlement latency by 60%.',
+        skills:'Go, Python, PostgreSQL, Kafka, gRPC, Kubernetes, AWS, Redis, distributed systems'
+      },
+      jd:'', analyzing:false, analyzed:false, researchIdx:0,
+      iv:{ phase:'ready', elapsed:0, muted:false, step:0, q:1, meters:{clarity:0,structure:0,depth:0} }
+    };
+    this.timers = {};
+
+    this.features = [
+      {code:'01', tag:'RESUME', title:'ATS-ready resume builder', body:'Score your resume against the exact role in real time. Fix keyword gaps, weak verbs, and formatting that bots silently reject — before a human ever sees it.'},
+      {code:'02', tag:'RESEARCH', title:'Role-specific prep', body:'Paste a job description. DreamPrep studies the stack, the team and the questions that role actually asks, then builds a focused study plan around your gaps.'},
+      {code:'03', tag:'INTERVIEW', title:'AI voice interview', body:'A real-time spoken mock that adapts to your answers. Think out loud, get scored on depth and structure, and run it again until it is second nature.'}
+    ];
+    this.steps = [
+      {n:'01', t:'Target the role', d:'Drop in a job description or pick a track. We map exactly what this interview will test.'},
+      {n:'02', t:'Close the gaps', d:'Tighten your resume and drill the highest-probability questions for that specific role.'},
+      {n:'03', t:'Run the interview', d:'Sit a realistic AI voice interview, get scored feedback, and iterate until you are ready.'}
+    ];
+    this.recommendedQs = [
+      'Design a rate limiter for a public API.',
+      'How do you guarantee exactly-once processing in a queue?',
+      'Walk through debugging a P99 latency spike in production.',
+      'Tell me about a system you would redesign today, and why.'
+    ];
+    this.activity = [
+      {t:'Mock interview completed', meta:'Senior Backend · scored 86', time:'2h ago'},
+      {t:'Resume updated', meta:'Added Kafka, raised ATS to 88', time:'Yesterday'},
+      {t:'New role analyzed', meta:'Platform Engineer · Atlas Systems', time:'2d ago'}
+    ];
+    this.researchSteps = [
+      'Parsing job description',
+      'Identifying core competencies',
+      'Researching the Atlas Systems stack',
+      'Gathering role-specific questions',
+      'Building your study plan'
+    ];
+    this.topics = [
+      {name:'System design', weight:'High', pct:90, note:'Ledgers, sharding, consistency at scale'},
+      {name:'Distributed systems', weight:'High', pct:85, note:'Queues, idempotency, consensus'},
+      {name:'Behavioral / leadership', weight:'Medium', pct:60, note:'Conflict, influence, scope'},
+      {name:'Coding fluency', weight:'Medium', pct:55, note:'Go, concurrency patterns'},
+      {name:'Domain · payments', weight:'Low', pct:35, note:'PCI, reconciliation, settlement'}
+    ];
+    this.sampleJd = "Senior Backend Engineer — Atlas Systems\n\nWe're building the settlement layer for modern fintech. You'll design and own high-throughput services that move money safely at scale.\n\nResponsibilities:\n- Design distributed systems handling thousands of transactions per second\n- Guarantee correctness, idempotency and exactly-once processing\n- Mentor engineers and set technical direction across teams\n\nRequirements:\n- 6+ years backend experience (Go, Python or Java)\n- Deep PostgreSQL, Kafka and event-sourcing experience\n- Track record shipping reliable, observable systems";
+    this.ivScript = [
+      {who:'ai',q:1,text:"Welcome, Maya. Thanks for joining. Let's begin — walk me through a backend system you designed end to end."},
+      {who:'user',q:1,text:"Sure. At Northwind I built a payments ledger service handling about 4,000 transactions per second."},
+      {who:'ai',q:1,text:"Great scope. What datastore did you choose, and how did you keep it consistent at that throughput?"},
+      {who:'user',q:1,text:"Postgres with an append-only ledger table and idempotency keys on every mutation."},
+      {who:'ai',q:2,text:"Suppose two debits race against the same account balance. How do you prevent a double-spend?"},
+      {who:'user',q:2,text:"Row-level locks with SELECT FOR UPDATE, or serializable isolation with a retry on conflict."},
+      {who:'ai',q:2,text:"And once Postgres becomes the write bottleneck — how do you scale beyond a single primary?"},
+      {who:'user',q:2,text:"Shard by account ID, move to event sourcing, and settle balances asynchronously in batches."},
+      {who:'ai',q:3,text:"Let's switch gears. Tell me about a time you disagreed with a senior engineer's decision."},
+      {who:'user',q:3,text:"We were about to adopt a service mesh I felt was premature for our scale."},
+      {who:'ai',q:3,text:"How did you make your case without stalling the team?"},
+      {who:'user',q:3,text:"I ran a two-day spike, measured the latency overhead, and shared the numbers in an RFC."},
+      {who:'ai',q:4,text:"Strong. Last one — where do you want your impact to grow over the next two years?"},
+      {who:'user',q:4,text:"Toward staff-level platform work: setting technical direction across teams, not just shipping features."},
+      {who:'ai',q:4,text:"That's a great place to land it. Give me one moment while I pull together your feedback."}
+    ];
+  }
+
+  componentWillUnmount(){ this.clearTimers(); }
+  componentDidUpdate(){ if(this.tref){ this.tref.scrollTop = this.tref.scrollHeight; } }
+  clearTimers(){ Object.values(this.timers).forEach(clearInterval); this.timers={}; }
+
+  // ---- nav ----
+  go(screen){
+    if(screen!=='interview'){ this.clearTimers(); }
+    this.setState({screen});
+  }
+  setTheme(t){ this.setState({theme:t}); }
+
+  // ---- resume / ATS ----
+  setField(k, v){ this.setState(s=>({resume:{...s.resume,[k]:v}})); }
+  computeAts(){
+    const r=this.state.resume;
+    const sumHasNum=/\d/.test(r.summary);
+    const sumHasVerb=/\b(led|built|designed|migrat|shipped|scaled|cut|drove|owned)\b/i.test(r.summary);
+    const skillsArr=r.skills.split(',').map(s=>s.trim()).filter(Boolean);
+    const contact=!!(r.name&&r.title&&r.location);
+    const longEnough=r.summary.trim().length>80;
+    const checks=[
+      {label:'Quantified impact', met:sumHasNum, hint:'Numbers prove outcomes to recruiters and bots.', w:18},
+      {label:'Strong action verbs', met:sumHasVerb, hint:'Lead bullets with led / built / designed.', w:14},
+      {label:'Role-matched keywords', met:skillsArr.length>=6, hint:'Mirror the job description\u2019s tech stack.', w:18},
+      {label:'Complete contact block', met:contact, hint:'Name, title and location all present.', w:12},
+      {label:'Summary depth', met:longEnough, hint:'2\u20133 lines of dense, specific value.', w:10}
+    ];
+    let score=28; checks.forEach(c=>{ if(c.met) score+=c.w; });
+    score=Math.min(100,score);
+    return {score, checks, skillsArr};
+  }
+
+  // ---- prep ----
+  analyze(){
+    if(!this.state.jd.trim()) return;
+    this.setState({analyzing:true, analyzed:false, researchIdx:0});
+    this.timers.research=setInterval(()=>{
+      this.setState(s=>{
+        const n=s.researchIdx+1;
+        if(n>=this.researchSteps.length){ clearInterval(this.timers.research); return {researchIdx:this.researchSteps.length, analyzing:false, analyzed:true}; }
+        return {researchIdx:n};
+      });
+    },680);
+  }
+
+  // ---- interview ----
+  startInterview(){
+    this.clearTimers();
+    this.setState({screen:'interview', iv:{phase:'connecting', elapsed:0, muted:false, step:0, q:1, speaking:'ai', meters:{clarity:0,structure:0,depth:0}}});
+    this.timers.connect=setTimeout(()=>{
+      this.setState(s=>({iv:{...s.iv, phase:'active'}}));
+      this.timers.tick=setInterval(()=>{ this.setState(s=> s.iv.phase==='active' ? {iv:{...s.iv, elapsed:s.iv.elapsed+1}} : {}); },1000);
+      this.timers.beat=setInterval(()=>this.beat(),3200);
+    },1600);
+  }
+  beat(){
+    this.setState(s=>{
+      if(s.iv.phase!=='active') return {};
+      if(s.iv.step >= this.ivScript.length-1){ this.endInterview(); return {}; }
+      const step=s.iv.step+1;
+      const cur=this.ivScript[step];
+      const p=step/(this.ivScript.length-1);
+      return {iv:{...s.iv, step, q:cur.q, speaking:cur.who, meters:{
+        clarity:Math.round(46+p*46), structure:Math.round(40+p*46), depth:Math.round(34+p*48)
+      }}};
+    });
+  }
+  endInterview(){ this.clearTimers(); this.setState(s=>({iv:{...s.iv, phase:'ended'}})); }
+  toggleMute(){ this.setState(s=>({iv:{...s.iv, muted:!s.iv.muted}})); }
+
+  // ---- waveform ----
+  makeWave(opts){
+    opts=opts||{};
+    const w=opts.w||640, h=opts.h||64, color=opts.color||'var(--accent)', sw=opts.sw||2.5;
+    const A=h*0.30, mid=h/2, k=24*Math.PI/w, envK=4*Math.PI/w;
+    let d='M0 '+mid.toFixed(1);
+    for(let x=0;x<=w*2;x+=4){
+      const amp=0.35+0.65*(0.5+0.5*Math.sin(envK*x));
+      const y=mid - A*amp*Math.sin(k*x);
+      d+=' L'+x+' '+y.toFixed(1);
+    }
+    const path=React.createElement('path',{key:'p',d:d,fill:'none',stroke:color,strokeWidth:sw,strokeLinecap:'round',strokeLinejoin:'round',vectorEffect:'non-scaling-stroke'});
+    const g=React.createElement('g',{key:'g',style:{['--shift']:w+'px',animation:`scroll ${opts.speed||3.6}s linear infinite`}},path);
+    return React.createElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none',width:'100%',height:'100%',style:{display:'block',overflow:'visible'}},g);
+  }
+
+  fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+
+  renderVals(){
+    const st=this.state, iv=st.iv;
+    const screen=st.screen;
+    const ats=this.computeAts();
+    const accent='var(--accent)';
+
+    const themeDot=(id)=>({
+      width:'18px', height:'18px', borderRadius:'5px', cursor:'pointer', border: st.theme===id?'2px solid var(--fg)':'2px solid transparent',
+      background: id==='terminal'?'#c5f23f': id==='blueprint'?'#46d6ff':'#1f7a3d', padding:0
+    });
+    const themes=[
+      {id:'terminal',label:'Terminal',onClick:()=>this.setTheme('terminal'),dotStyle:this.styleStr(themeDot('terminal'))},
+      {id:'blueprint',label:'Blueprint',onClick:()=>this.setTheme('blueprint'),dotStyle:this.styleStr(themeDot('blueprint'))},
+      {id:'paper',label:'Paper',onClick:()=>this.setTheme('paper'),dotStyle:this.styleStr(themeDot('paper'))}
+    ];
+
+    const navBase='display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;text-align:left;width:100%;';
+    const navActive=navBase+'background:var(--bg4);color:var(--fg);';
+    const navIdle=navBase+'color:var(--muted);';
+    const navStyle={
+      dashboard: screen==='dashboard'?navActive:navIdle,
+      resume: screen==='resume'?navActive:navIdle,
+      prep: screen==='prep'?navActive:navIdle,
+      interview: navIdle,
+      idle: navIdle
+    };
+
+    // dashboard metrics
+    const bar=(pct,col)=>`height:100%;width:${pct}%;border-radius:3px;background:${col||accent};`;
+    const metrics=[
+      {label:'Resume ATS', value:ats.score, suffix:'/100', sub:'+12 this week', barStyle:bar(ats.score)},
+      {label:'Interview readiness', value:72, suffix:'%', sub:'3 of 4 topics drilled', barStyle:bar(72)},
+      {label:'Active targets', value:3, suffix:'', sub:'Backend · Platform · Infra', barStyle:bar(60,'var(--accent2)')},
+      {label:'Mock interviews', value:9, suffix:'', sub:'Avg score 84', barStyle:bar(84,'var(--accent2)')}
+    ];
+    const dot=(met)=>`width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'IBM Plex Mono';${met?'background:var(--accent);color:var(--accent-fg);':'background:var(--bg4);color:var(--faint);border:1px solid var(--border2);'}`;
+    const atsChecks=ats.checks.map(c=>({...c, dot:dot(c.met), mark:c.met?'\u2713':''}));
+
+    // resume
+    const inputStyle='width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:11px 13px;color:var(--fg);font-size:14px;outline:none;';
+    const areaStyle='width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:12px 13px;color:var(--fg);font-size:13.5px;line-height:1.55;outline:none;resize:vertical;';
+    const atsColor= ats.score>=80?'var(--accent)': ats.score>=60?'var(--warn)':'var(--danger)';
+    const atsVerdict= ats.score>=80?'Recruiter-ready': ats.score>=60?'Almost there':'Needs work';
+
+    // prep research list
+    const researchList=this.researchSteps.map((label,i)=>{
+      const done=i<st.researchIdx, active=i===st.researchIdx;
+      return {label, dot: done?dot(true): active? "width:18px;height:18px;border-radius:50%;flex-shrink:0;border:2px solid var(--accent);border-top-color:transparent;animation:spin 0.7s linear infinite;" : dot(false),
+        mark: done?'\u2713':'',
+        textStyle:`font-size:14px;${done?'color:var(--fg);':active?'color:var(--fg);font-weight:500;':'color:var(--faint);'}`};
+    });
+    const topics=this.topics.map(t=>{
+      const wc= t.weight==='High'?'var(--accent)': t.weight==='Medium'?'var(--warn)':'var(--faint)';
+      return {...t, weightStyle:`font-family:'IBM Plex Mono';font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border-radius:5px;color:${wc};border:1px solid ${wc};opacity:0.9`, barStyle:bar(t.pct)};
+    });
+
+    // interview computed
+    const phase=iv.phase;
+    const transcript=(phase==='active'||phase==='ended') ? this.ivScript.slice(0,iv.step+1).map(m=>{
+      const ai=m.who==='ai';
+      return { name: ai?'DreamPrep Interviewer':'You · live transcript', text:m.text,
+        wrapStyle:`display:flex;flex-direction:column;gap:5px;align-items:${ai?'flex-start':'flex-end'};`,
+        nameStyle:`font-family:'IBM Plex Mono';font-size:10px;letter-spacing:0.06em;color:var(--faint);`,
+        bubbleStyle:`max-width:90%;font-size:13px;line-height:1.5;padding:10px 13px;border-radius:12px;${ai?'background:var(--bg3);border:1px solid var(--border2);color:var(--fg);border-top-left-radius:3px;':'background:var(--accent);color:var(--accent-fg);border-top-right-radius:3px;'}`};
+    }) : [];
+
+    const m=iv.meters;
+    const meterList=[
+      {label:'Clarity', value:m.clarity, barStyle:bar(m.clarity)},
+      {label:'Structure', value:m.structure, barStyle:bar(m.structure)},
+      {label:'Depth', value:m.depth, barStyle:bar(m.depth)}
+    ];
+    const overall=Math.round((m.clarity+m.structure+m.depth)/3);
+    const speakingAi=iv.speaking==='ai';
+    const waveColor= phase==='active' ? (speakingAi?'var(--accent)':'var(--accent2)') : 'var(--accent)';
+
+    const muteBtnStyle=`background:${iv.muted?'var(--danger)':'var(--bg2)'};color:${iv.muted?'#fff':'var(--fg)'};border:1px solid ${iv.muted?'var(--danger)':'var(--border2)'};border-radius:50px;padding:14px 22px;font-weight:600;font-size:14px;cursor:pointer;`;
+
+    const connActive = phase==='active';
+    const connDot=`width:8px;height:8px;border-radius:50%;background:${connActive?'var(--good)':'var(--warn)'};${connActive?'animation:blink 1.6s infinite;':''}`;
+    const connLabel= phase==='connecting'?'connecting': phase==='ended'?'session ended': connActive?'live':'ready';
+
+    const steps=this.steps.map((s,i)=>({...s, cellStyle:`padding:30px 28px;${i<2?'border-right:1px solid var(--border);':''}`}));
+
+    return {
+      theme:st.theme,
+      // screen flags
+      isLanding: screen==='landing',
+      inApp: screen==='dashboard'||screen==='resume'||screen==='prep',
+      isDashboard: screen==='dashboard',
+      isResume: screen==='resume',
+      isPrep: screen==='prep',
+      isInterview: screen==='interview',
+      // nav
+      goDashboard:()=>this.go('dashboard'),
+      goResume:()=>this.go('resume'),
+      goPrep:()=>this.go('prep'),
+      goInterview:()=>this.go('interview'),
+      themes, navStyle,
+      // landing
+      features:this.features, steps,
+      heroWave:this.makeWave({w:640,h:60,sw:2.5,speed:3.8}),
+      cardWave:this.makeWave({w:120,h:28,sw:2,speed:2.4}),
+      companies:['Google','Amazon','Meta','Netflix','Nvidia','Stripe','Datadog','Snowflake','Databricks','Airbnb','Uber','Shopify','Cloudflare','Atlassian'],
+      // dashboard
+      todayStr: new Date().toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}),
+      metrics, ats:{score:ats.score, checks:atsChecks, color:atsColor, verdict:atsVerdict},
+      target:{role:'Senior Backend Engineer', company:'Atlas Systems'},
+      recommendedQs:this.recommendedQs.map((text,i)=>({text, idx:'0'+(i+1)})),
+      activity:this.activity,
+      // resume
+      resume:st.resume,
+      setName:e=>this.setField('name',e.target.value),
+      setTitle:e=>this.setField('title',e.target.value),
+      setLocation:e=>this.setField('location',e.target.value),
+      setSummary:e=>this.setField('summary',e.target.value),
+      setSkills:e=>this.setField('skills',e.target.value),
+      inputStyle, areaStyle, skillChips:ats.skillsArr,
+      // prep
+      prepInput: !st.analyzing && !st.analyzed,
+      analyzing:st.analyzing, analyzed:st.analyzed,
+      jd:st.jd, setJd:e=>this.setState({jd:e.target.value}),
+      useSample:()=>this.setState({jd:this.sampleJd}),
+      analyze:()=>this.analyze(),
+      analyzeLabel: st.jd.trim()?'Analyze this role →':'Paste a description to begin',
+      analyzeBtnStyle:`margin-top:16px;width:100%;border:none;border-radius:11px;padding:14px;font-weight:600;font-size:14.5px;cursor:${st.jd.trim()?'pointer':'not-allowed'};${st.jd.trim()?'background:var(--accent);color:var(--accent-fg);':'background:var(--bg4);color:var(--faint);'}`,
+      researchList, topics,
+      resetPrep:()=>this.setState({analyzed:false, analyzing:false, jd:'', researchIdx:0}),
+      // interview
+      ivReady: phase==='ready', ivConnecting: phase==='connecting', ivActive: phase==='active', ivEnded: phase==='ended',
+      startInterview:()=>this.startInterview(),
+      endInterview:()=>this.endInterview(),
+      toggleMute:()=>this.toggleMute(),
+      elapsedStr:this.fmt(iv.elapsed),
+      connDot, connLabel,
+      aiWave:this.makeWave({w:360,h:108,color:waveColor,sw:3,speed:2.6}),
+      speakingColor: speakingAi?'var(--accent)':'var(--accent2)',
+      speakingLabel: iv.muted?'You are muted' : (speakingAi?'Speaking…':'Listening to you…'),
+      qStr:'0'+iv.q,
+      currentQuestion: (this.ivScript[iv.step]&&this.ivScript[iv.step].who==='ai') ? this.ivScript[iv.step].text : (this.ivScript.slice(0,iv.step+1).reverse().find(x=>x.who==='ai')||{}).text || '',
+      transcript, setTranscriptRef:el=>{this.tref=el;},
+      meterList, muteBtnStyle, muteLabel: iv.muted?'Unmute':'Mute',
+      overall,
+      strengths:['Deep systems & trade-off reasoning','Concrete, quantified examples'],
+      focus:['Tighten behavioral answers with STAR','Quantify leadership impact']
+    };
+  }
+
+  styleStr(obj){ return obj; }
+}
+</script>
+</body>
+</html>
